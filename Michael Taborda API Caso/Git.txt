@@ -1,0 +1,21 @@
+ENLACE AL REPOSITORIO GIT
+=========================
+
+URL: https://github.com/tu_usuario/api-autenticacion-aa5-ev02
+
+INSTRUCCIONES PARA CLONAR:
+-------------------------
+git clone https://github.com/tu_usuario/api-autenticacion-aa5-ev02.git
+cd api-autenticacion-aa5-ev02
+
+COMMITS PRINCIPALES:
+-------------------
+- init: Estructura inicial del proyecto
+- feat: Implementación endpoints registro y login
+- docs: Documentación completa
+- test: Pruebas con Postman documentadas
+
+RAMAS:
+-----
+- main: Código estable
+- development: Desarrollo de nuevas características

@@ -1,0 +1,55 @@
+DOCUMENTACIÓN DE TESTING - API DE AUTENTICACIÓN
+===============================================
+
+PRUEBAS REALIZADAS CON POSTMAN
+------------------------------
+
+1. PRUEBA DE REGISTRO EXITOSO
+   - Endpoint: POST /registro
+   - Body: {"username": "usuario1", "password": "clave123"}
+   - Response: 201 Created
+   - Mensaje: "Usuario registrado exitosamente"
+
+2. PRUEBA DE REGISTRO CON USUARIO EXISTENTE
+   - Endpoint: POST /registro  
+   - Body: {"username": "usuario1", "password": "otraclave"}
+   - Response: 409 Conflict
+   - Mensaje: "El usuario ya existe"
+
+3. PRUEBA DE LOGIN EXITOSO
+   - Endpoint: POST /login
+   - Body: {"username": "usuario1", "password": "clave123"}
+   - Response: 200 OK
+   - Mensaje: "Autenticación satisfactoria"
+
+4. PRUEBA DE LOGIN CON CONTRASEÑA INCORRECTA
+   - Endpoint: POST /login
+   - Body: {"username": "usuario1", "password": "clave_incorrecta"}
+   - Response: 401 Unauthorized
+   - Mensaje: "Error en la autenticación"
+
+5. PRUEBA DE LOGIN CON USUARIO INEXISTENTE
+   - Endpoint: POST /login
+   - Body: {"username": "no_existe", "password": "clave123"}
+   - Response: 401 Unauthorized
+   - Mensaje: "Error en la autenticación"
+
+6. PRUEBA CON DATOS INCOMPLETOS
+   - Endpoint: POST /registro
+   - Body: {"username": "usuario2"}
+   - Response: 400 Bad Request
+   - Mensaje: "Datos incompletos"
+
+COLECCIÓN DE POSTMAN
+-------------------
+Se creó una colección en Postman con:
+- 6 pruebas automatizadas
+- Variables de entorno para la URL base
+- Tests para validar status codes y respuestas
+
+RESULTADOS DEL TESTING
+----------------------
+✅ Todas las funcionalidades básicas funcionan correctamente
+✅ Manejo adecuado de errores y códigos de estado HTTP
+✅ Seguridad básica implementada (hashing de contraseñas)
+✅ Respuestas en formato JSON consistentes

@@ -1,0 +1,65 @@
+
+## 🔗 **4. Documentación de Endpoints (`endpoints.txt`)**
+
+```text
+ENDPOINTS DE LA API DE AUTENTICACIÓN
+====================================
+
+BASE URL: http://localhost:5000
+
+1. ENDPOINT DE BIENVENIDA
+   ----------------------
+   Método: GET
+   URL: /
+   Descripción: Muestra información general de la API
+   Response: JSON con endpoints disponibles
+
+2. REGISTRO DE USUARIO
+   -------------------
+   Método: POST
+   URL: /registro
+   Body (JSON):
+   {
+     "username": "nombre_usuario",
+     "password": "contraseña"
+   }
+   Respuestas:
+   - 201: Usuario registrado exitosamente
+   - 400: Datos incompletos o vacíos
+   - 409: El usuario ya existe
+   - 500: Error interno del servidor
+
+3. INICIO DE SESIÓN
+   ----------------
+   Método: POST
+   URL: /login
+   Body (JSON):
+   {
+     "username": "nombre_usuario",
+     "password": "contraseña"
+   }
+   Respuestas:
+   - 200: Autenticación satisfactoria
+   - 400: Datos incompletos
+   - 401: Error en la autenticación
+   - 500: Error interno del servidor
+
+4. LISTAR USUARIOS (SOLO TESTING)
+   ------------------------------
+   Método: GET
+   URL: /usuarios
+   Descripción: Lista todos los usuarios registrados
+   Response: JSON con lista de usuarios
+
+EJEMPLOS DE USO CON CURL:
+=========================
+
+Registro:
+curl -X POST http://localhost:5000/registro \
+  -H "Content-Type: application/json" \
+  -d '{"username":"testuser","password":"testpass"}'
+
+Login:
+curl -X POST http://localhost:5000/login \
+  -H "Content-Type: application/json" \
+  -d '{"username":"testuser","password":"testpass"}'
